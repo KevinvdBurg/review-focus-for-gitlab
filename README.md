@@ -61,4 +61,4 @@ This rewrite focuses on review and discussion workflows. It leaves out the comma
 
 Before rolling out to a new GitLab version, verify the project and group lists, a work item, a merge request with unresolved discussions and a single-file diff while signed in. GitLab can change the DOM independently of its API.
 
-Based on [UX Enhancer for GitLab](https://github.com/KevinvdBurg/ux-enhancer-for-gitlab) by Sven Depondt and contributors. See [LICENSE](LICENSE).
+Started as a rewrite of [UX Enhancer for GitLab](https://github.com/puyt/ux-enhancer-for-gitlab) by Sven Depondt and contributors. Several features come from that project, but the code is new. Licensed under [Apache 2.0](LICENSE).
