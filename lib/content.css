@@ -1,0 +1,455 @@
+.rf-bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  padding: 8px 0;
+  margin: 0 0 8px;
+  border-bottom: 1px solid var(--gl-border-color-default, #8885);
+  font: inherit;
+  font-size: 13px;
+  color: var(--gl-text-color-default, inherit);
+}
+.rf-bar :is(button, a) {
+  font: inherit;
+  line-height: 20px;
+  color: inherit;
+  background: transparent;
+  padding: 4px 9px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.rf-bar button:hover,
+.rf-bar a:hover {
+  background: var(--gl-background-color-subtle, #8882);
+}
+.rf-bar :is(button[aria-pressed='true'], a) {
+  background: var(--gl-background-color-info-subtle, #1f75cb1c);
+  color: var(--gl-text-color-link, #1f75cb);
+  font-weight: 600;
+}
+.rf-bar :focus-visible {
+  outline: 2px solid var(--gl-text-color-link, #1f75cb);
+}
+.rf-bar [role='status'] {
+  margin-left: auto;
+  color: var(--gl-text-color-subtle, inherit);
+  padding: 0 6px;
+}
+.rf-badges {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  vertical-align: middle;
+  margin-inline: 6px;
+}
+.rf-badge {
+  display: inline-block;
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 400;
+  padding: 0 7px;
+  border-radius: 10px;
+  background: var(--gl-background-color-subtle, #8882);
+  color: var(--gl-text-color-subtle, inherit);
+}
+.rf-badge[data-tone='turn'] {
+  background: var(--gl-background-color-info-subtle, #1f75cb22);
+  color: var(--gl-text-color-link, #1f75cb);
+  font-weight: 600;
+}
+.rf-badge[data-tone='Ready'] {
+  background: var(--gl-background-color-success-subtle, #10854822);
+  color: var(--gl-text-color-success, #108548);
+}
+.rf-badge[data-tone='Blocked'] {
+  background: var(--gl-background-color-danger-subtle, #dd2b0e1a);
+  color: var(--gl-text-color-danger, #dd2b0e);
+}
+.rf-mine {
+  box-shadow: inset 3px 0 var(--gl-color-purple-500, #7b58cf);
+}
+.rf-draft:not(:hover, :focus-within) {
+  opacity: 0.68;
+}
+/* GitLab applies !gl-flex to merge request rows, even when filtered out. */
+:root .rf-hidden {
+  display: none !important;
+}
+html[data-rf-sidebar] .issuable-list-container,
+.rf-docked {
+  position: relative;
+  margin-inline-end: 312px;
+}
+html[data-rf-sidebar='closed'] .issuable-list-container,
+.rf-docked:has(> .rf-folded) {
+  margin-inline-end: 58px;
+}
+.rf-panel {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: calc(100% + 16px);
+  width: 296px;
+  min-height: min(450px, 60vh);
+  z-index: 2;
+}
+.rf-panel > aside {
+  position: sticky;
+  top: 64px;
+  max-height: calc(100dvh - 90px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--gl-border-color-default, #8885);
+  border-radius: 8px;
+  background: var(--gl-background-color-default, Canvas);
+}
+.rf-panel.rf-folded {
+  width: 42px;
+}
+.rf-panel.rf-folded > aside {
+  padding: 0 6px;
+}
+.rf-approved {
+  background-color: var(--gl-background-color-info-subtle, #1f75cb18);
+}
+.rf-waiting:not(:hover, :focus-within) {
+  opacity: 0.6;
+}
+:root .rf-faded {
+  opacity: 0.32;
+}
+:root .rf-hover {
+  opacity: 1;
+  box-shadow: inset 3px 0 var(--gl-color-blue-500, #1f75cb);
+}
+@media (max-width: 1180px) {
+  html[data-rf-sidebar] .issuable-list-container,
+  .rf-docked,
+  .rf-docked:has(> .rf-folded) {
+    margin-inline-end: 0;
+  }
+  .rf-panel,
+  .rf-panel.rf-folded {
+    position: static;
+    width: auto;
+    min-height: 0;
+  }
+  .rf-panel > aside {
+    position: static;
+    max-height: 34vh;
+  }
+  .rf-panel.rf-folded > aside {
+    width: 44px;
+  }
+}
+
+.rf-chips:empty {
+  display: none;
+}
+.rf-chips:not(:empty) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 0 0;
+  font-size: 13px;
+  color: var(--gl-text-color-subtle, inherit);
+}
+.rf-chips button {
+  font: inherit;
+  background: var(--gl-background-color-info-subtle, #1f75cb18);
+  color: var(--gl-text-color-link, #1f75cb);
+  border: 1px solid var(--gl-border-color-default, #8885);
+  border-radius: 6px;
+  padding: 2px 8px;
+  cursor: pointer;
+}
+.rf-chips button:hover {
+  border-color: currentColor;
+}
+.rf-panel > aside {
+  scrollbar-gutter: stable;
+}
+@media (max-width: 1180px) {
+  .rf-panel:not(.rf-folded) > aside {
+    height: 34vh;
+  }
+}
+
+/* Order rows visually so GitLab keeps ownership of its own nodes. */
+.rf-grouped {
+  display: flex !important;
+  flex-direction: column;
+  reading-flow: flex-visual;
+}
+.rf-group {
+  list-style: none;
+  padding: 0 !important;
+  border: 0;
+}
+.rf-group button {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  width: 100%;
+  padding: 16px 16px 8px 32px;
+  font: inherit;
+  font-weight: 600;
+  text-align: start;
+  white-space: nowrap;
+  color: var(--gl-text-color-heading, inherit);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+.rf-group button::before {
+  content: '';
+  align-self: center;
+  width: 6px;
+  height: 6px;
+  margin: 0 2px 0 -14px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(-45deg);
+}
+.rf-group button[aria-expanded='true']::before {
+  transform: rotate(45deg);
+}
+.rf-group button:hover {
+  background: var(--gl-background-color-subtle, #8882);
+}
+.rf-group button:focus-visible {
+  outline: 2px solid var(--gl-text-color-link, #1f75cb);
+  outline-offset: -2px;
+}
+.rf-group :is(b, span) {
+  font-weight: 400;
+  color: var(--gl-text-color-subtle, inherit);
+}
+.rf-group b {
+  flex: none;
+}
+.rf-group span {
+  min-width: 0;
+  margin-inline-start: 8px;
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The badges already name the thread count and conflicts. */
+.rf-lines
+  .merge-request:has(.rf-badges)
+  :is(
+    [data-testid='task-status'],
+    [data-testid='merge-request-cannot-merge'],
+    li:has(> button [data-testid='comments-icon'])
+  ) {
+  display: none !important;
+}
+.rf-lines {
+  container: rf-lines / inline-size;
+}
+@container rf-lines (min-width: 820px) {
+  .merge-request:has(.rf-badges) {
+    align-items: center;
+    padding-block: 7px !important;
+    .issuable-main-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      min-width: 0;
+    }
+    .issue-title {
+      flex: 0 1 auto;
+      display: flex;
+      min-width: 0;
+      margin: 0;
+    }
+    .issue-title > a {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .issuable-info {
+      flex: none;
+      flex-wrap: nowrap;
+      margin: 0;
+      white-space: nowrap;
+    }
+    /* Keep the author, drop the "created … by" text around it. */
+    .issuable-info > [aria-hidden='true'],
+    .issuable-authored > button {
+      display: none !important;
+    }
+    .issuable-authored {
+      font-size: 0;
+      margin: 0 !important;
+    }
+    .issuable-authored > a {
+      font-size: 12px !important;
+    }
+    .rf-badges {
+      flex-wrap: nowrap;
+      margin: 0;
+    }
+    .issuable-meta {
+      display: flex;
+      flex: none;
+      flex-direction: row;
+      align-items: center;
+      gap: 12px;
+      max-width: none;
+      margin: 0;
+    }
+    .controls {
+      flex-wrap: nowrap;
+      align-items: center;
+    }
+    .controls > li:has(.gl-avatar-link) {
+      order: -1;
+    }
+    [data-testid='issuable-timestamp'] {
+      min-width: 132px;
+      text-align: end;
+      white-space: nowrap;
+    }
+    &:not(:hover, :focus-within) .controls > li:has(.gl-avatar-link) {
+      display: none !important;
+    }
+    /* Keep "hotfix" visible without crowding out the title. */
+    .gl-label ~ .gl-label {
+      display: none;
+    }
+  }
+}
+@container rf-lines (min-width: 1300px) {
+  .merge-request:has(.rf-badges) .gl-label:nth-child(1 of .gl-label) + .gl-label {
+    display: inline-flex;
+  }
+}
+
+/* GitLab's panels scroll below the top bar, so the sidebar needs no offset for it. */
+.js-static-panel-inner .rf-panel > aside {
+  top: 0;
+}
+/* Hide GitLab's placeholder, the unsorted rows and the pagination behind one steady placeholder. */
+.rf-loading > :is(ul, ul ~ *, .rf-chips):not(.rf-ghost, .rf-panel) {
+  display: none !important;
+}
+.rf-ghost > div {
+  box-sizing: border-box;
+  overflow: hidden;
+  border-bottom: 1px solid var(--gl-border-color-default, #8885);
+}
+.rf-ghost .rf-group button {
+  cursor: default;
+  background: transparent;
+}
+.rf-ghost-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: 16px;
+}
+.rf-ghost-row::before,
+.rf-ghost-row::after {
+  content: '';
+  width: 38%;
+  height: 12px;
+  border-radius: 4px;
+  background: var(--gl-background-color-strong, #8883);
+}
+.rf-ghost-row:nth-child(3n)::before {
+  width: 30%;
+}
+.rf-ghost-row::after {
+  width: 220px;
+}
+.rf-remembered {
+  opacity: 0.7;
+}
+
+.rf-threads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+:is(.rf-threads, .rf-nav, .rf-status)[hidden] {
+  display: none;
+}
+.rf-nav {
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+  padding-inline-start: 12px;
+  border-radius: 8px;
+  white-space: nowrap;
+  font-size: 14px;
+  background: var(--gl-background-color-info-subtle, #1f75cb22);
+  color: var(--gl-text-color-link, #1f75cb);
+}
+.rf-nav span {
+  margin-inline-end: 6px;
+}
+.rf-nav button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 32px;
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.rf-nav button::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 1.5px 0 0 1.5px;
+  transform: translateY(2px) rotate(45deg);
+}
+.rf-nav button[data-step='Next']::before {
+  transform: translateY(-2px) rotate(225deg);
+}
+.rf-status {
+  display: flex;
+  flex-wrap: wrap;
+  width: fit-content;
+  min-height: 28px;
+  margin: 10px 0 2px;
+  padding: 4px 8px;
+  margin-inline-start: -8px;
+  font: inherit;
+  color: var(--gl-text-color-subtle, inherit);
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+:is(.rf-status, .rf-nav button):hover {
+  background: var(--gl-background-color-subtle, #8882);
+}
+:is(.rf-status, .rf-nav button):focus-visible {
+  outline: 2px solid var(--gl-text-color-link, #1f75cb);
+}
+.rf-status:empty {
+  visibility: hidden;
+}
+.rf-status span + span::before {
+  content: '·';
+  margin-inline: 8px;
+  color: var(--gl-text-color-subtle, inherit);
+}
+.rf-status [data-tone='Blocked'] {
+  color: var(--gl-text-color-danger, #dd2b0e);
+}
+.rf-status [data-tone='Ready'] {
+  color: var(--gl-text-color-success, #108548);
+}

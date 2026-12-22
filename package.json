@@ -1,0 +1,33 @@
+{
+  "name": "review-focus-for-gitlab",
+  "version": "1.3.3",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wxt",
+    "build": "wxt build",
+    "zip": "wxt zip",
+    "check": "wxt prepare && svelte-check --tsconfig ./tsconfig.json",
+    "test": "node --test tests/*.test.mjs",
+    "test:e2e": "npm run build && node tests/chrome.mjs",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.3.10",
+    "@types/node": "^26.6.12",
+    "@wxt-dev/module-svelte": "^2.0.5",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "prettier-plugin-svelte": "^4.2.0",
+    "svelte": "^5.63.0",
+    "svelte-check": "^4.8.2",
+    "typescript": "^5.9.3",
+    "wxt": "^0.21.5"
+  },
+  "dependencies": {
+    "valibot": "^1.6.0"
+  },
+  "engines": {
+    "node": ">=22.18"
+  }
+}
