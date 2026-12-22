@@ -1,6 +1,15 @@
 # Review Focus for GitLab
 
-A Chrome extension for reviewing merge requests on GitLab.com and self-managed GitLab. It uses your existing GitLab session.
+See which GitLab merge requests need you, what blocks the rest and which threads need your reply.
+
+GitLab lists open merge requests in one long list, whether they need you or not. This Chrome extension changes that on the pages you already use:
+
+- The merge request list is grouped by who has to act, with your turn at the top.
+- A merge request shows what is left before it can merge: conflicts, pipeline, approvals and open threads.
+- You can jump between the threads that need your reply.
+- Shift+J marks a file as viewed and goes to the next one.
+
+It works on GitLab.com and self-managed GitLab, and uses your existing GitLab session, so there is no access token to set up.
 
 ## Install
 
